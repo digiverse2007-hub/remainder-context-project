@@ -19,7 +19,9 @@ app = FastAPI(title="Reminder Service", version="1.0.0")
 
 db = ReminderDatabase()
 
-
+@app.get("/")
+def root() -> dict:
+    return {"status": "ok", "service": "Reminder Service", "docs": "/docs"}
 def get_clock() -> Callable[[], datetime]:
     return datetime.now
 
