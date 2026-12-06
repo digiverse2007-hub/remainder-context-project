@@ -14,11 +14,19 @@ from models import (
     parse_timestamp,
 )
 from notifier import notify_due_reminders
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Reminder Service", version="1.0.0")
 
 db = ReminderDatabase()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Or restrict to your exact Google Sites / googleusercontent origins
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 @app.get("/")
 def root() -> dict:
     return {"status": "ok", "service": "Reminder Service", "docs": "/docs"}
